@@ -1,0 +1,28 @@
+INCIDENT REPORT : HACKED WORDPRESS WEBSITE.
+Written by: sonali , Date started: 14-12-2026 | 5:24pm
+
+1. SUMMARY
+I was doing my weekly plugin update and wordpress update when I encountered unwanted plguins such as :WPFile manager, WordPress API Sync and others, which I didn't used in website, other thing there is one extra user created, which isn't done by client (confirmed). There are 4 websites with same issue.
+
+2. TIMELINE
+[14-12-2026 / 16:32] extra user created in Users > All users
+[14-12-2026 / 16:33] wp user list --fields= ID :  42, user_login : admindefault , user_email :automation@darsunscientific.in
+ ,user_registered: 2026-12-01 20:45:13 , user_role :     Administrator > users.txt after did ssh through ubuntu, got inside hsotinger (can't read log files because hostinger keeps logs for up to 7 days), tried grep "01/Dec/2026:20:4" access_log nothing.
+[14-12-2026 / 16:51] 12 minutes agoc2026-12-14 16:44:00 Password for tesqcapacitors.co.in was changed > going through logs to find something related to login (there was nothing) , but a message stating someone changed password.
+[14-12-2026 / 17:01] I saw a message stating that the hosting password was changed. At first, I thought someone else had changed it, but later realised that it was most likely my own password change while trying to connect through SSH. Both websites are hosted under the same hosting plan.
+[14-12-2026 / 17:03] Deleted the unauthorized user, then started looking at plugin folder uploaded in the file manager.
+[14-12-2026 / 17:07] suspected php injected files, In wp-content > plugins > where i found a suspicious plugin folder (wp-sys-time) containing encoded PHP code. It requires a file named ghyll-gate.php, which I couldn't find even after searching through SSH. The code seems incomplete, but I couldn't confirm whether it was previously functional.
+[14-12-2026 / 17:15] Entered darsunscientific.in/public_html and ran the command wp core verify-checksums --include-root to compare WordPress core files with official WordPress files.
+> The command returned warnings about missing and unexpected files. I checked these files individually using head to read their contents and stat to check their modification and creation dates.
+>No checksum mismatches were reported for existing standard WordPress core files.
+>Afterwards, I ran wp plugin verify-checksums --all --strict. Out of 12 plugins, 6 passed verification and 6 were skipped because official checksums were unavailable, including the suspicious WordPress API Sync plugin.
+[14-12-2026 / 17:16–17:39] Checked the unexpected files found during checksum verification using head and stat to read their contents and check modification dates.
+> Checked plugin integrity using wp plugin verify-checksums --all --strict. Out of 12 plugins, 6 were verified and 6 were skipped.
+> Investigated suspicious PHP code and searched for related files using grep and find, but couldn't find the required ghyll-gate.php file.
+> Removed suspicious plugins and replaced wp-admin and wp-includes with clean WordPress files.
+> Ran Wordfence scans, which didn't detect any further malware.
+> Checked WordPress scheduled tasks using wp cron event list. Nothing obviously suspicious was found in the reviewed entries.
+> Checked Linux cron jobs using crontab -l. No crontab was registered for the current user.
+> Performed cleanup on the other affected websites.
+
+Current status: Initial cleanup completed. The original cause of the attack is still unknown. Further monitoring is required to check whether the malware returns.

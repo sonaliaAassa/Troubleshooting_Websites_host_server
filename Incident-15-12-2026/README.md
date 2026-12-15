@@ -2,7 +2,7 @@ INCIDENT REPORT 15-12-2026 Security Incident
 
 Written By : Sonali
 Date: 15-12-2026
-Website: https://mirrorlessstylestudio.com/
+Website: https://example.com
 Investigation started at: 11:00 am
 
 1. SUMMARY
@@ -25,7 +25,7 @@ ID: 6
 
 Username: admindefault
 
-Email: automation@mirrorlessstylestudio.com
+Email: automation@example.com
 
 Registered: 02-12-2026, 00:10:16
 

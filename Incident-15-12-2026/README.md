@@ -9,12 +9,12 @@ Investigation started at: 11:00 am
 Wp-content > plugin , has extra folders which aren't showing in front, and they contain malicious code, after reading them, I find this when I was looking at other shared hosting.
 
 2. TIMELINE
-[15-12-2026 / 11:00 am] Found files in the plugins of the mirror website, after inspecting them, files seems to be more aligned with yesterday incidents, same files I opened and read them, half of them were empty and only one had a js file, the code inside is a malicious JavaScript injector. It hides itself from logged-in WordPress administrators, then loads remote configuration from Cloudflare Workers. If the remote servers approve the visitor, it injects a full-screen invisible iframe over the website. It also sends visitor data to an external tracking server (ssn-api.com) and limits how often the overlay appears using cookies. The purpose is to display unwanted content (ads, scams, or phishing) to regular visitors while remaining hidden from the site owner.
-After identifying the malicious JavaScript, you performed the following checks and found no traces of the code:
+[15-12-2026 / 11:00 am] Found files in the plugins of the example website, after inspecting them, files seems to be more aligned with yesterday incidents, same files I opened and read them, half of them were empty and only one had a js file, the code inside is a malicious JavaScript injector. It hides itself from logged-in WordPress administrators, then loads remote configuration from Cloudflare Workers. If the remote servers approve the visitor, it injects a full-screen invisible iframe over the website. It also sends visitor data to an external tracking server (ssn-api.com) and limits how often the overlay appears using cookies. The purpose is to display unwanted content (ads, scams, or phishing) to regular visitors while remaining hidden from the site owner.
+After identifying the malicious JavaScript, I performed the following checks and found no traces of the code:
 Database search (wp_options and wp_posts tables) for strings such as masqrad, westynvillegasnfrs, fpie_frame, and ssn-api.com → No results
 Theme files:
-footer.php → Clean (standard Avada code)
-header.php → Clean (standard Avada code)
+footer.php → No suspicious code found during inspection (standard Avada code)
+header.php → No suspicious code found during inspection (standard Avada code)
 I also discovered an unauthorized user login on 10 December 2026, which is the most likely entry point for the infection.
 
 [15-12-2026 / 11:30 am] Checking out the user logged in,  Checking the unauthorized user through SSH. Ran the command wp user list --fields=ID,user_login,user_email,user_registered,roles.

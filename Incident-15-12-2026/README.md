@@ -1,5 +1,10 @@
 INCIDENT REPORT 15-12-2026 Security Incident
 
+> This case study is for educational and professional portfolio
+> purposes. Identifying information has been anonymized to
+> protect client confidentiality.
+
+
 Written By : Sonali
 Date: 15-12-2026
 Website: https://example.com

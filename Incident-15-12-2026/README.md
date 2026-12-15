@@ -15,7 +15,7 @@ Database search (wp_options and wp_posts tables) for strings such as masqrad, we
 Theme files:
 footer.php → No suspicious code found during inspection (standard Avada code)
 header.php → No suspicious code found during inspection (standard Avada code)
-I also discovered an unauthorized user login on 10 December 2026, which is the most likely entry point for the infection.
+I also discovered an unauthorized user login on 10 December 2026. However, I couldn't confirm whether this was the original entry point, since the suspicious administrator account was registered on 2 December 2026.
 
 [15-12-2026 / 11:30 am] Checking out the user logged in,  Checking the unauthorized user through SSH. Ran the command wp user list --fields=ID,user_login,user_email,user_registered,roles.
 

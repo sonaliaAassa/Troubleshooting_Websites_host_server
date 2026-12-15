@@ -1,0 +1,33 @@
+FATAL ERROR IN A WORDPRESS WEBSITE
+
+## SUMMARY
+> Client was updating website through plugins and he click on wordpress version update, after few seconds the internet got disconnected which cause a fatal error in website, can't found class 'WP_AI_Client_Builder'
+
+## TIMELINE
+[15-12-2026 / 14:00] Colleague connected with hiox for backup upload of 13-12-2026 website was live at this time. They asked for 1 hour.
+
+[15-12-2026 / 15:30] Little delayed but they didn't have backup for this website. 
+
+[15-12-2026 / 15:30] I was connected by senior and colleague for backup I had of the date 01-12-2026, he didn't want it cause of updates been done, so I asked for error what he did before the error showed up and he replied with "I was updating website when the internet got disconnected", then I told him I also have faced same thing let me take a look.
+
+[15-12-2026 / 15:45] Read the error first "Fatal error: class 'WP_AI_Client_Builder' can't be found...." opened error_log of the wordpress "PHP Fatal error:  Uncaught Error: Class "WP_AI_Client_Builder" not found in /home/hostname/public_html/example.com/wp-includes/ai-client/class-wp-ai-client-prompt-builder.php:107".
+> Verified that class-wp-ai-client-builder.php existed inside the wp-includes/ai-client/ directory.
+> Inspected wp-settings.php and found that the builder file was not being loaded before the prompt-builder file.
+> Added the missing require statement in wp-settings.php to correct the file loading order.
+> Tested the website after the change.
+
+Result: The fatal error was resolved, and the website started working again.
+## ROOT CAUSE
+The required PHP class was not being loaded before another class attempted to use it. A partially completed WordPress update is the suspected cause.
+
+## RESOLUTION
+Corrected the file loading order in wp-settings.php without restoring the older website backup.
+
+## RESULT
+The fatal error was resolved, and the website started working again.
+
+## LIMITATIONS
+The internet disconnection was reported by the client, but it was not confirmed as the actual cause of the incomplete update.
+
+## FURTHER ACTION
+Verify WordPress core file integrity and restore official core files if required.

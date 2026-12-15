@@ -6,13 +6,13 @@ I was doing my weekly plugin update and wordpress update when I encountered unwa
 
 2. TIMELINE
 [14-12-2026 / 16:32] extra user created in Users > All users
-[14-12-2026 / 16:33] wp user list --fields= ID :  42, user_login : admindefault , user_email :automation@darsunscientific.in
+[14-12-2026 / 16:33] wp user list --fields= ID :  42, user_login : admindefault , user_email :automation@coustmer.com
  ,user_registered: 2026-12-01 20:45:13 , user_role :     Administrator > users.txt after did ssh through ubuntu, got inside hsotinger (can't read log files because hostinger keeps logs for up to 7 days), tried grep "01/Dec/2026:20:4" access_log nothing.
-[14-12-2026 / 16:51] 12 minutes agoc2026-12-14 16:44:00 Password for tesqcapacitors.co.in was changed > going through logs to find something related to login (there was nothing) , but a message stating someone changed password.
+[14-12-2026 / 16:51] 12 minutes agoc2026-12-14 16:44:00 Password for coustmer2.com was changed > going through logs to find something related to login (there was nothing) , but a message stating someone changed password.
 [14-12-2026 / 17:01] I saw a message stating that the hosting password was changed. At first, I thought someone else had changed it, but later realised that it was most likely my own password change while trying to connect through SSH. Both websites are hosted under the same hosting plan.
 [14-12-2026 / 17:03] Deleted the unauthorized user, then started looking at plugin folder uploaded in the file manager.
 [14-12-2026 / 17:07] suspected php injected files, In wp-content > plugins > where i found a suspicious plugin folder (wp-sys-time) containing encoded PHP code. It requires a file named ghyll-gate.php, which I couldn't find even after searching through SSH. The code seems incomplete, but I couldn't confirm whether it was previously functional.
-[14-12-2026 / 17:15] Entered darsunscientific.in/public_html and ran the command wp core verify-checksums --include-root to compare WordPress core files with official WordPress files.
+[14-12-2026 / 17:15] Entered coustmer.com/public_html and ran the command wp core verify-checksums --include-root to compare WordPress core files with official WordPress files.
 > The command returned warnings about missing and unexpected files. I checked these files individually using head to read their contents and stat to check their modification and creation dates.
 >No checksum mismatches were reported for existing standard WordPress core files.
 >Afterwards, I ran wp plugin verify-checksums --all --strict. Out of 12 plugins, 6 passed verification and 6 were skipped because official checksums were unavailable, including the suspicious WordPress API Sync plugin.

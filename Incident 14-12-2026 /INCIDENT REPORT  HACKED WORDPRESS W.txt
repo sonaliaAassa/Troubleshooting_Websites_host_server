@@ -1,11 +1,16 @@
 INCIDENT REPORT : HACKED WORDPRESS WEBSITE.
+> This case study is for educational and professional portfolio
+> purposes. Identifying information has been anonymized to
+> protect client confidentiality.
+
+
 Written by: sonali , Date started: 14-12-2026 | 5:24pm
 
 1. SUMMARY
-I was doing my weekly plugin update and wordpress update when I encountered unwanted plguins such as :WPFile manager, WordPress API Sync and others, which I didn't used in website, other thing there is one extra user created, which isn't done by client (confirmed). There are 4 websites with same issue.
+I was doing my weekly plugin update and wordpress update when I encountered unwanted plguins such as :WPFile manager, WordPress API Sync and others, which I didn't used in website, other thing there is one unauthorized user discovered, which isn't done by client (confirmed). There are 4 websites with same issue.
 
 2. TIMELINE
-[14-12-2026 / 16:32] extra user created in Users > All users
+[14-12-2026 / 16:32] unauthorized user discovered in Users > All users
 [14-12-2026 / 16:33] wp user list --fields= ID :  42, user_login : admindefault , user_email :automation@coustmer.com
  ,user_registered: 2026-12-01 20:45:13 , user_role :     Administrator > users.txt after did ssh through ubuntu, got inside hsotinger (can't read log files because hostinger keeps logs for up to 7 days), tried grep "01/Dec/2026:20:4" access_log nothing.
 [14-12-2026 / 16:51] 12 minutes agoc2026-12-14 16:44:00 Password for coustmer2.com was changed > going through logs to find something related to login (there was nothing) , but a message stating someone changed password.
